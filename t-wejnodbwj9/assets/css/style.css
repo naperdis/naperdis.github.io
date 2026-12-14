@@ -655,3 +655,24 @@ img[src*="massage-balls"]{object-position:50% 56%}
  .banner .pic{max-height:none;width:100%}
  .banner:has(img[src*="mat"]) .pic,.banner:has(img[src*="blocks"]) .pic,.banner:has(img[src*="pilates-ball"]) .pic{aspect-ratio:4/5}
 }
+
+/* TELAME 1.5 */
+.collage{position:relative}
+.collage>.sticker{right:4%;top:0}
+#max{scroll-margin-top:120px}
+.banner.home-set .pic{aspect-ratio:1.04}
+.banner.home-set .pic img{object-position:center 87%}
+.hero-text{padding-top:0}
+@media(min-width:861px){
+ .hero-media .sticker{left:-36px;bottom:24px;top:auto}
+ .hero-text{min-width:0}
+ .hero-text .h1{font-size:clamp(34px,4.1vw,68px)}
+}
+@media(max-width:860px){
+ .hero-media{width:100%}
+ .hero-media .sticker{inset:10px 10px auto auto}
+ .hero-text{padding-top:20px}
+ .collage>.sticker{width:clamp(80px,22vw,104px);height:auto;aspect-ratio:1;right:3%}
+ .collage>.sticker b{font-size:clamp(15px,4vw,18px)}
+ .banner.home-set .pic{aspect-ratio:1}
+}
