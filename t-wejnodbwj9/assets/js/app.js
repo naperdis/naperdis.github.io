@@ -61,13 +61,13 @@ const count = () => cart.reduce((s, i) => s + i.q, 0);
 const sum = () => cart.reduce((s, i) => s + (byId(i.id)?.price || 0) * i.q, 0);
 function addToCart(id, q = 1, btn) {
   const it = cart.find(i => i.id === id); if (it) it.q += q; else cart.push({ id, q });
-  save(); $$('.cart-count').forEach(c => { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); });
+  save(); $$('.open-cart .cart-count').forEach(c => { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); });
   toast(`«${byId(id).name}» в корзине`);
   if (btn) { btn.classList.add('done'); setTimeout(() => btn.classList.remove('done'), 1200); }
 }
 function renderCart() {
   const n = count();
-  $$('.cart-count').forEach(c => { c.textContent = n; c.dataset.n = n; });
+  $$('.open-cart .cart-count').forEach(c => { c.textContent = n; c.dataset.n = n; });
   const d = $('.drawer'); if (!d) return;
   d.classList.toggle('empty', !n);
   $('.drawer-title', d).innerHTML = `Корзина <span class="acc">${n || ''}</span>`;
